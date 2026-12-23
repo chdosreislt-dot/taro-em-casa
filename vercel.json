@@ -1,5 +1,5 @@
 {
-  "buildCommand": "python3 -m zipfile -e deploy-taro.zip . && ls -R deploy",
+  "buildCommand": "python3 -m zipfile -e deploy-taro.zip . && cp index.html deploy/index.html && ls -R deploy",
   "outputDirectory": "deploy",
   "framework": null
 }
