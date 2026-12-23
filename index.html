@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O que as cartas dizem pra você hoje?</title>
+<meta name="description" content="Joguinho de tarô grátis: embaralhe, escolha 3 cartas e receba sua mensagem de reflexão. Entretenimento e autoconhecimento.">
+<meta name="theme-color" content="#160536">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3542373392627216');fbq('track','PageView');</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--gold:#f6c453;--gold2:#ffe9a8;--ink:#2a145e;--lilac:#d9ccff}
+body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(900px 700px at 50% -10%,#4b1d95 0%,#22094f 48%,#0d0221 100%);color:#fff7e0;min-height:100vh;overflow-x:hidden}
+body:before{content:"✦ · ✧ · ✦ · ✧ · ✦";position:fixed;inset:auto 0 8px;text-align:center;color:rgba(246,196,83,.35);letter-spacing:18px;font-size:12px;pointer-events:none}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 44px}
+.progress{height:9px;background:rgba(255,255,255,.13);border:1px solid rgba(246,196,83,.35);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.progress i{display:block;height:100%;width:6%;background:linear-gradient(90deg,#b8860b,var(--gold),#fff2b8);border-radius:99px;transition:width .55s cubic-bezier(.2,.8,.3,1)}
+.step-label{text-align:center;color:var(--lilac);font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px}
+.hidden{display:none!important}
+.hero{position:relative;border:2px solid rgba(246,196,83,.75);border-radius:24px;overflow:hidden;box-shadow:0 0 42px rgba(124,58,237,.65),0 18px 44px rgba(0,0,0,.55)}
+.hero img{display:block;width:100%;height:auto}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(13,2,33,.55));pointer-events:none}
+.gold-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.gbtn{border:2px solid #fff0b3;background:linear-gradient(180deg,#ffe9a8,#f6c453 55%,#d99a1f);color:var(--ink);border-radius:999px;padding:13px 2px;font-family:Georgia,serif;font-size:17px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 6px 20px rgba(246,196,83,.35),inset 0 1px 0 #fff}
+.gbtn:active{transform:scale(.96)}
+.free{text-align:center;color:var(--lilac);font-family:system-ui,sans-serif;font-size:13px;margin-top:12px}
+.card{background:linear-gradient(170deg,rgba(76,29,149,.55),rgba(22,5,54,.88));border:1.5px solid rgba(246,196,83,.55);border-radius:24px;padding:24px 18px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.q{font-size:27px;line-height:1.18;text-align:center;color:var(--gold2);text-shadow:0 2px 14px rgba(246,196,83,.35)}
+.hint{text-align:center;color:var(--lilac);font-family:system-ui,sans-serif;font-size:14px;line-height:1.55;margin:10px 0 18px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid rgba(246,196,83,.4);color:#fff7e0;border-radius:16px;padding:16px;font-family:system-ui,sans-serif;font-size:16px;font-weight:700;margin:10px 0;cursor:pointer}
+.opt:active,.opt:hover{border-color:var(--gold);background:rgba(246,196,83,.14)}
+.back{background:none;border:0;color:var(--lilac);font-size:14px;margin-top:10px;cursor:pointer;text-decoration:underline;font-family:system-ui,sans-serif}
+/* embaralhar */
+.shuffle-zone{height:250px;position:relative;display:flex;align-items:center;justify-content:center}
+.scard{position:absolute;width:96px;aspect-ratio:2/3.3;border-radius:12px;background:linear-gradient(160deg,#2a145e,#170a38);border:2px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 12px 30px rgba(0,0,0,.55);animation:shuf 1.15s ease-in-out infinite}
+.scard:nth-child(1){--x:-86px;--r:-16deg;animation-delay:0s}.scard:nth-child(2){--x:-30px;--r:-6deg;animation-delay:.12s}
+.scard:nth-child(3){--x:30px;--r:6deg;animation-delay:.24s}.scard:nth-child(4){--x:86px;--r:16deg;animation-delay:.36s}
+@keyframes shuf{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--x)) translateY(-16px) rotate(var(--r))}}
+/* mesa de escolha */
+.table{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;perspective:900px;margin-top:6px}
+.tcard{aspect-ratio:2/3.3;position:relative;cursor:pointer;transition:transform .25s,opacity .3s}
+.tcard:hover{transform:translateY(-6px)}
+.tcard.picked{outline:3px solid var(--gold);outline-offset:3px;border-radius:14px}
+.tcard.dim{opacity:.28;pointer-events:none}
+.inner{position:absolute;inset:0;transition:transform .75s cubic-bezier(.2,.7,.3,1.15);transform-style:preserve-3d}
+.tcard.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;overflow:hidden}
+.backface{background:radial-gradient(circle at 50% 38%,#4b1d95,#170a38 72%);border:2px solid var(--gold);color:var(--gold);font-size:40px;box-shadow:inset 0 0 0 5px rgba(246,196,83,.18),0 10px 24px rgba(0,0,0,.5)}
+.backface span{font-size:10px;letter-spacing:.24em;margin-top:6px;color:var(--lilac);font-family:system-ui,sans-serif}
+.front{background:linear-gradient(170deg,#fff8e6,#ffe1a0);color:var(--ink);transform:rotateY(180deg);border:2px solid var(--gold)}
+.front .ico{font-size:42px}.front .nm{font-weight:900;font-size:16px;margin-top:6px;line-height:1.15}
+.front .kw{font-size:11px;color:#7a5a12;margin-top:4px;font-family:system-ui,sans-serif;line-height:1.35}
+.counter{text-align:center;font-family:system-ui,sans-serif;font-weight:800;color:var(--gold2);margin-top:16px;font-size:15px}
+.slots{display:flex;gap:10px;margin:16px 0 4px}
+.slot{flex:1;text-align:center;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac);border:1px dashed rgba(246,196,83,.45);border-radius:12px;padding:9px 2px}
+.slot.on{color:var(--ink);background:linear-gradient(180deg,#ffe9a8,#f6c453);font-weight:900;border-style:solid}
+.cta{display:block;text-align:center;background:linear-gradient(180deg,#ffe9a8,#f6c453 55%,#d99a1f);color:var(--ink);font-weight:900;font-size:18px;border-radius:999px;padding:17px;text-decoration:none;margin:14px 0;border:2px solid #fff0b3;width:100%;cursor:pointer;font-family:Georgia,serif;box-shadow:0 8px 24px rgba(246,196,83,.35)}
+.cta.green{background:linear-gradient(180deg,#4be07f,#1eb856);color:#062b16;border-color:#b8ffd2}
+.msg{background:linear-gradient(170deg,rgba(246,196,83,.18),rgba(124,58,237,.16));border:1.5px solid rgba(246,196,83,.6);border-radius:18px;padding:18px;margin:16px 0;line-height:1.65;font-size:16px;font-family:system-ui,sans-serif}
+.msg b{color:var(--gold2)}
+.plan{border:1.5px solid rgba(246,196,83,.35);border-radius:18px;padding:18px;margin:12px 0;background:rgba(255,255,255,.05);font-family:system-ui,sans-serif}
+.plan.hot{border-color:var(--gold);background:rgba(246,196,83,.11);box-shadow:0 0 26px rgba(246,196,83,.22)}
+.plan .tag{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--gold)}
+.plan .price{font-size:31px;font-weight:900;margin:4px 0;font-family:Georgia,serif}
+.plan ul{list-style:none;color:#efe8ff;font-size:14px;line-height:1.9}
+.fine{color:#b7a6e8;font-size:12px;line-height:1.6;text-align:center;margin-top:20px;font-family:system-ui,sans-serif}
+.sparkle{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(max-width:380px){.gbtn{font-size:16px}.q{font-size:24px}}
+</style></head>
+<body><div class="wrap">
+<div class="step-label" id="stepLabel">Sua tiragem grátis</div>
+<div class="progress"><i id="bar"></i></div>
+
+<!-- 1 INICIAL premium GPT -->
+<section class="step" id="s1">
+ <div class="hero"><img src="hero.jpg" alt="Cartas de tarô douradas — O que as cartas dizem pra você hoje?" fetchpriority="high"></div>
+ <div class="gold-btns">
+  <button class="gbtn" onclick="pick('tema','amor',2)">💜 Amor</button>
+  <button class="gbtn" onclick="pick('tema','dinheiro',2)">🪙 Dinheiro</button>
+  <button class="gbtn" onclick="pick('tema','caminho',2)">🧭 Caminho</button>
+ </div>
+ <p class="free">✨ Grátis · leva 1 minuto · sem cadastro pra começar</p>
+</section>
+
+<!-- 2 momento -->
+<section class="card step hidden" id="s2">
+ <div class="q">Como você tá se sentindo agora?</div>
+ <p class="hint">Sem pensar muito — escolhe o que mais combina:</p>
+ <button class="opt" onclick="pick('momento','ansiosa',3)">😰 Ansiosa, querendo resposta logo</button>
+ <button class="opt" onclick="pick('momento','confusa',3)">🌀 Confusa, muita coisa na cabeça</button>
+ <button class="opt" onclick="pick('momento','esperanca',3)">🌱 Com esperança, precisando de um sinal</button>
+ <button class="opt" onclick="pick('momento','cansada',3)">😮‍💨 Cansada de tentar sozinha</button>
+ <button class="back" onclick="go(1)">← voltar</button>
+</section>
+
+<!-- 3 foco -->
+<section class="card step hidden" id="s3">
+ <div class="q">O que você mais precisa ouvir hoje?</div>
+ <p class="hint">Último toque antes de embaralhar:</p>
+ <button class="opt" onclick="pick('foco','calma',4)">🕊️ Um pouco de calma</button>
+ <button class="opt" onclick="pick('foco','coragem',4)">🔥 Coragem pra decidir</button>
+ <button class="opt" onclick="pick('foco','direcao',4)">⭐ Um próximo passo claro</button>
+ <button class="back" onclick="go(2)">← voltar</button>
+</section>
+
+<!-- 4 embaralhando -->
+<section class="card step hidden" id="s4">
+ <div class="q">Embaralhando suas cartas…</div>
+ <p class="hint">Respira, pensa na sua pergunta<br>e deixa as cartas se misturarem ✨</p>
+ <div class="shuffle-zone"><div class="scard">☾</div><div class="scard">✦</div><div class="scard">☀</div><div class="scard">★</div></div>
+</section>
+
+<!-- 5 escolher 3 -->
+<section class="card step hidden" id="s5">
+ <div class="q">Escolha 3 cartas</div>
+ <p class="hint">Toca nas cartas que chamarem você.<br>Elas viram na hora: passado, presente e reflexão.</p>
+ <div class="slots"><div class="slot" id="slot0">Passado</div><div class="slot" id="slot1">Presente</div><div class="slot" id="slot2">Reflexão</div></div>
+ <div class="table" id="table"></div>
+ <div class="counter" id="counter">0 de 3 cartas escolhidas</div>
+ <button class="cta hidden" id="seeMsg" onclick="showMsg()">Ver minha mensagem ✨</button>
+</section>
+
+<!-- 6 mensagem + oferta -->
+<section class="card step hidden" id="s6">
+ <div class="q">Sua mensagem de hoje 🌙</div>
+ <div class="msg" id="msgBody"></div>
+ <div class="q">Tarô profissional 💬</div>
+ <p class="hint">Quer aprofundar sua reflexão? Agende uma sessão particular de tarô profissional pelo WhatsApp, com atendimento individual e acolhedor.</p>
+ <a class="cta green" href="https://wa.me/5544997127199?text=Oi!%20Quero%20agendar%20uma%20sess%C3%A3o%20particular%20de%20tar%C3%B4%20profissional" onclick="track('Contact',0)">Agendar sessão particular no WhatsApp</a>
+ <p class="hint">Isso é só um gostinho. No guia completo você aprende a tirar e interpretar suas próprias cartas todo dia, com calma e sem depender de ninguém.</p>
+ <div class="plan"><div class="tag">ESSENCIAL</div><div class="price">R$ 12,90</div>
+  <ul><li>✓ PDF Guia do Tarô em Casa (60 págs)</li><li>✓ Significado das 22 cartas maiores</li><li>✓ Tiragem simples de 3 cartas</li></ul>
+  <a class="cta" href="checkout.html?plan=essencial" onclick="track('InitiateCheckout',12.90)">Quero o Essencial</a></div>
+ <div class="plan hot"><div class="tag">COMPLETO · MAIS PEDIDO</div><div class="price">R$ 19,90</div>
+  <ul><li>✓ Tudo do Essencial</li><li>✓ 78 cartas explicadas, uma por uma (125 págs)</li><li>✓ 12 tiragens prontas: amor, dinheiro e caminho</li><li>✓ Diário de tiragens pra imprimir</li></ul>
+  <a class="cta" href="checkout.html?plan=completo" onclick="track('InitiateCheckout',19.90)">Quero o Completo</a></div>
+ <div class="plan"><div class="tag">PREMIUM</div><div class="price">R$ 27,90</div>
+  <ul><li>✓ Tudo do Completo</li><li>✓ 10 roteiros guiados de tiragem</li><li>✓ Cartas pra imprimir e recortar</li><li>✓ Roteiro de 21 dias de prática (172 págs)</li></ul>
+  <a class="cta" href="checkout.html?plan=premium" onclick="track('InitiateCheckout',27.90)">Quero o Premium</a></div>
+ <p class="hint">Pix direto na página · PDF liberado após a confirmação · garantia de 7 dias</p>
+ <button class="back" onclick="restart()">↻ Embaralhar de novo</button>
+</section>
+
+<p class="fine">Conteúdo de autoconhecimento e entretenimento. O tarô não prevê o futuro, não substitui ajuda médica, psicológica, jurídica ou financeira e não garante nenhum resultado. As mensagens são reflexões simbólicas sobre o seu momento.</p>
+</div>
+<script>
+var state={},picked=[],shuffleTimer=null;
+var ARCANA=[
+ {ico:'★',nm:'A Estrela',kw:'esperança · calma'},{ico:'☾',nm:'A Lua',kw:'intuição · sonhos'},
+ {ico:'☀',nm:'O Sol',kw:'clareza · energia'},{ico:'♜',nm:'A Força',kw:'coragem gentil'},
+ {ico:'⚖',nm:'A Justiça',kw:'equilíbrio · verdade'},{ico:'✦',nm:'A Sacerdotisa',kw:'escuta interior'},
+ {ico:'◎',nm:'A Roda',kw:'ciclos · movimento'},{ico:'🕯',nm:'O Eremita',kw:'pausa · sabedoria'},
+ {ico:'♥',nm:'Os Enamorados',kw:'escolha do coração'}];
+var LABELS=['','Sua tiragem grátis','Passo 1 de 4','Passo 2 de 4','Embaralhando…','Escolha 3 cartas','Sua mensagem'];
+function track(ev,val){if(window.fbq)fbq('track',ev,{value:val,currency:'BRL'});}
+function go(n){
+ document.querySelectorAll('.step').forEach(function(s){s.classList.add('hidden')});
+ var el=document.getElementById('s'+n);el.classList.remove('hidden');el.classList.remove('sparkle');void el.offsetWidth;el.classList.add('sparkle');
+ document.getElementById('bar').style.width=Math.round(n/6*100)+'%';
+ document.getElementById('stepLabel').textContent=LABELS[n];
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(n===4){clearTimeout(shuffleTimer);shuffleTimer=setTimeout(function(){deal();go(5);},2300);}
+}
+function pick(k,v,next){state[k]=v;track('Lead',0);go(next);}
+function deal(){
+ picked=[];document.getElementById('seeMsg').classList.add('hidden');
+ document.getElementById('counter').textContent='0 de 3 cartas escolhidas';
+ [0,1,2].forEach(function(i){document.getElementById('slot'+i).classList.remove('on')});
+ var pool=ARCANA.slice().sort(function(){return Math.random()-.5});
+ var table=document.getElementById('table');table.innerHTML='';
+ pool.forEach(function(c){
+  var d=document.createElement('div');d.className='tcard';d.setAttribute('role','button');d.setAttribute('aria-label','Carta virada para baixo');
+  d.innerHTML='<div class="inner"><div class="face backface">☾<span>TARÔ</span></div>'+
+   '<div class="face front"><div class="ico">'+c.ico+'</div><div class="nm">'+c.nm+'</div><div class="kw">'+c.kw+'</div></div></div>';
+  d.onclick=function(){
+   if(d.classList.contains('flip')||picked.length>=3)return;
+   d.classList.add('flip','picked');picked.push(c);
+   document.getElementById('slot'+(picked.length-1)).classList.add('on');
+   document.getElementById('counter').textContent=picked.length+' de 3 cartas escolhidas';
+   if(navigator.vibrate)navigator.vibrate(30);
+   if(picked.length===3){
+    table.querySelectorAll('.tcard:not(.flip)').forEach(function(x){x.classList.add('dim')});
+    track('ViewContent',19.90);
+    setTimeout(function(){document.getElementById('seeMsg').classList.remove('hidden');
+     document.getElementById('seeMsg').scrollIntoView({behavior:'smooth',block:'center'});},650);
+   }
+  };
+  table.appendChild(d);
+ });
+}
+var TEMA={
+ amor:{t:'no amor',a:'seu coração já sabe o que sente — o que falta é coragem de olhar pra isso sem medo',b:'conversa honesta vale mais que adivinhar o que o outro pensa'},
+ dinheiro:{t:'no dinheiro',a:'você já passou por aperto antes e deu um jeito — essa força continua aí',b:'um passo pequeno e concreto hoje vale mais que esperar a sorte mudar'},
+ caminho:{t:'no seu caminho',a:'você não tá perdida, tá em transição — e transição cansa mesmo',b:'não precisa decidir a vida inteira hoje, só o próximo passo'}};
+var MOM={ansiosa:'Respira. Ansiedade quer resposta pra ontem, mas carta boa pede um minuto de calma.',
+ confusa:'Cabeça cheia não é sinal de fraqueza, é sinal de que você se importa.',
+ esperanca:'Essa esperança que você sente não é bobeira — é seu motor.',
+ cansada:'Cansaço não apaga sua força, só pede descanso e apoio.'};
+var FOCO={calma:'Hoje, a mensagem é de calma: desacelera um pouco e escuta o que você já sabe.',
+ coragem:'Hoje, a mensagem é de coragem: você já tem informação suficiente pra um passo.',
+ direcao:'Hoje, a mensagem é de direção: escolhe uma coisa só e começa por ela.'};
+function showMsg(){
+ var t=TEMA[state.tema]||TEMA.caminho;
+ document.getElementById('msgBody').innerHTML=
+  MOM[state.momento]+'<br><br>Suas cartas foram <b>'+picked[0].nm+'</b>, <b>'+picked[1].nm+'</b> e <b>'+picked[2].nm+'</b>. '+
+  'Lendo juntas '+t.t+': '+t.a+'. E o recado pra refletir é simples — '+t.b+'.<br><br>'+
+  FOCO[state.foco]+' Nenhuma carta decide por você: quem decide é você, com mais clareza. ✨';
+ go(6);
+}
+function restart(){state={};picked=[];go(1);}
+</script></body></html>
