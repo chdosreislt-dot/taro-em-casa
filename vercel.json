@@ -1,0 +1,5 @@
+{
+  "buildCommand": "python3 -m zipfile -e deploy-taro.zip . && ls -R deploy",
+  "outputDirectory": "deploy",
+  "framework": null
+}
