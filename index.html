@@ -70,9 +70,10 @@ body:before{content:"✦ · ✧ · ✦ · ✧ · ✦";position:fixed;inset:auto 
 .fine{color:#b7a6e8;font-size:12px;line-height:1.6;text-align:center;margin-top:20px;font-family:system-ui,sans-serif}
 .sparkle{animation:pop .5s ease}
 @keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+.sound-toggle{position:fixed;right:14px;bottom:14px;z-index:50;width:46px;height:46px;border-radius:50%;border:2px solid rgba(246,196,83,.8);background:rgba(22,5,54,.9);color:var(--gold2);font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 @media(max-width:380px){.gbtn{font-size:16px}.q{font-size:24px}}
 </style></head>
-<body><div class="wrap">
+<body><button class="sound-toggle" id="soundToggle" aria-label="Ligar ou desligar o som dos cliques">🔊</button><div class="wrap">
 <div class="step-label" id="stepLabel">Sua tiragem grátis</div>
 <div class="progress"><i id="bar"></i></div>
 
@@ -218,4 +219,33 @@ function showMsg(){
  go(6);
 }
 function restart(){state={};picked=[];go(1);}
+/* som dos cliques: sininho místico gerado na hora, sem arquivo externo */
+var audioCtx=null,soundOn=true;
+function clickSound(kind){
+ if(!soundOn)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  var t=audioCtx.currentTime;
+  var notes=kind==='card'?[880,1318,1760]:[659,988];
+  notes.forEach(function(f,i){
+   var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+   o.type='sine';o.frequency.value=f;
+   g.gain.setValueAtTime(0.14,t+i*0.07);
+   g.gain.exponentialRampToValueAtTime(0.001,t+i*0.07+0.22);
+   o.connect(g);g.connect(audioCtx.destination);
+   o.start(t+i*0.07);o.stop(t+i*0.07+0.24);
+  });
+ }catch(e){}
+}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('button,a.cta,.tcard');
+ if(!el||el.id==='soundToggle')return;
+ clickSound(el.classList.contains('tcard')?'card':'btn');
+},true);
+document.getElementById('soundToggle').addEventListener('click',function(){
+ soundOn=!soundOn;
+ this.textContent=soundOn?'🔊':'🔇';
+ if(soundOn)clickSound('btn');
+});
 </script></body></html>
