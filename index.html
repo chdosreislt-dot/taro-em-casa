@@ -21,7 +21,7 @@ body:before{content:"✦ · ✧ · ✦ · ✧ · ✦";position:fixed;inset:auto 
 .gold-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
 .gbtn{border:2px solid #fff0b3;background:linear-gradient(180deg,#ffe9a8,#f6c453 55%,#d99a1f);color:var(--ink);border-radius:999px;padding:13px 2px;font-family:Georgia,serif;font-size:17px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 6px 20px rgba(246,196,83,.35),inset 0 1px 0 #fff}
 .gbtn:active{transform:scale(.96)}
-.free{text-align:center;color:var(--lilac);font-family:system-ui,sans-serif;font-size:13px;margin-top:12px}
+.free{text-align:center;color:var(--gold2);font-family:system-ui,sans-serif;font-size:14.5px;font-weight:800;line-height:1.5;margin-top:13px}
 .card{background:linear-gradient(170deg,rgba(76,29,149,.55),rgba(22,5,54,.88));border:1.5px solid rgba(246,196,83,.55);border-radius:24px;padding:24px 18px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
 .q{font-size:27px;line-height:1.18;text-align:center;color:var(--gold2);text-shadow:0 2px 14px rgba(246,196,83,.35)}
 .hint{text-align:center;color:var(--lilac);font-family:system-ui,sans-serif;font-size:14px;line-height:1.55;margin:10px 0 18px}
@@ -57,7 +57,13 @@ body:before{content:"✦ · ✧ · ✦ · ✧ · ✦";position:fixed;inset:auto 
 .msg{background:linear-gradient(170deg,rgba(246,196,83,.18),rgba(124,58,237,.16));border:1.5px solid rgba(246,196,83,.6);border-radius:18px;padding:18px;margin:16px 0;line-height:1.65;font-size:16px;font-family:system-ui,sans-serif}
 .msg b{color:var(--gold2)}
 .plan{border:1.5px solid rgba(246,196,83,.35);border-radius:18px;padding:18px;margin:12px 0;background:rgba(255,255,255,.05);font-family:system-ui,sans-serif}
-.plan.hot{border-color:var(--gold);background:rgba(246,196,83,.11);box-shadow:0 0 26px rgba(246,196,83,.22)}
+.plan.hot{border-color:var(--gold);background:rgba(246,196,83,.13);box-shadow:0 0 26px rgba(246,196,83,.3);position:relative;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 14px rgba(246,196,83,.22)}50%{box-shadow:0 0 36px rgba(246,196,83,.55)}}
+.badge{position:absolute;top:-13px;right:16px;background:linear-gradient(180deg,#ffe9a8,#f6c453);color:var(--ink);font-weight:900;font-size:12px;letter-spacing:.08em;border-radius:999px;padding:5px 12px;border:1.5px solid #fff0b3}
+.hook{text-align:center;font-family:system-ui,sans-serif;font-size:15.5px;line-height:1.6;color:#efe8ff;margin:14px 0 4px}
+.hook b{color:var(--gold2)}
+.assure{text-align:center;font-family:system-ui,sans-serif;font-size:13.5px;font-weight:800;line-height:1.65;color:var(--gold2);background:rgba(246,196,83,.1);border:1px solid rgba(246,196,83,.45);border-radius:14px;padding:11px 10px;margin:14px 0 4px}
+.perpage{color:var(--gold2);font-weight:800;font-size:14px;margin:2px 0 6px}
 .plan .tag{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--gold)}
 .plan .price{font-size:31px;font-weight:900;margin:4px 0;font-family:Georgia,serif}
 .plan ul{list-style:none;color:#efe8ff;font-size:14px;line-height:1.9}
@@ -78,7 +84,7 @@ body:before{content:"✦ · ✧ · ✦ · ✧ · ✦";position:fixed;inset:auto 
   <button class="gbtn" onclick="pick('tema','dinheiro',2)">🪙 Dinheiro</button>
   <button class="gbtn" onclick="pick('tema','caminho',2)">🧭 Caminho</button>
  </div>
- <p class="free">✨ Grátis · leva 1 minuto · sem cadastro pra começar</p>
+ <p class="free">👆 Toca num tema e descobre sua mensagem agora<br>✨ Grátis · leva 1 minuto · sem cadastro</p>
 </section>
 
 <!-- 2 momento -->
@@ -124,19 +130,24 @@ body:before{content:"✦ · ✧ · ✦ · ✧ · ✦";position:fixed;inset:auto 
  <div class="q">Sua mensagem de hoje 🌙</div>
  <div class="msg" id="msgBody"></div>
  <div class="q">Tarô profissional 💬</div>
- <p class="hint">Quer aprofundar sua reflexão? Agende uma sessão particular de tarô profissional pelo WhatsApp, com atendimento individual e acolhedor.</p>
- <a class="cta green" href="https://wa.me/5544997127199?text=Oi!%20Quero%20agendar%20uma%20sess%C3%A3o%20particular%20de%20tar%C3%B4%20profissional" onclick="track('Contact',0)">Agendar sessão particular no WhatsApp</a>
- <p class="hint">Isso é só um gostinho. No guia completo você aprende a tirar e interpretar suas próprias cartas todo dia, com calma e sem depender de ninguém.</p>
+ <p class="hint">Quer ir além do resumo? Chama no WhatsApp e agenda sua <b>sessão particular de tarô profissional</b> — atendimento individual, só você e suas cartas.</p>
+ <a class="cta green" href="https://wa.me/5544997127199?text=Oi!%20Quero%20agendar%20uma%20sess%C3%A3o%20particular%20de%20tar%C3%B4%20profissional" onclick="track('Contact',0)">Chamar no WhatsApp e agendar minha sessão</a>
+ <div class="q" style="margin-top:22px">Isso foi só o resumo 👀</div>
+ <p class="hook">A tiragem grátis é só um <b>gostinho</b>. Com o guia completo você tira e interpreta <b>suas próprias cartas todo dia</b> — amor, dinheiro e caminho — sem depender de ninguém e sem pagar consulta toda vez.</p>
+ <p class="assure">⚡ Pix direto na página · PDF liberado na hora da confirmação<br>🛡️ Garantia de 7 dias</p>
  <div class="plan"><div class="tag">ESSENCIAL</div><div class="price">R$ 12,90</div>
+  <div class="perpage">60 páginas por R$ 12,90 — menos que um lanche, e fica seu pra sempre</div>
   <ul><li>✓ PDF Guia do Tarô em Casa (60 págs)</li><li>✓ Significado das 22 cartas maiores</li><li>✓ Tiragem simples de 3 cartas</li></ul>
-  <a class="cta" href="checkout.html?plan=essencial" onclick="track('InitiateCheckout',12.90)">Quero o Essencial</a></div>
- <div class="plan hot"><div class="tag">COMPLETO · MAIS PEDIDO</div><div class="price">R$ 19,90</div>
+  <a class="cta" href="checkout.html?plan=essencial" onclick="track('InitiateCheckout',12.90)">Quero o Essencial — R$ 12,90 no Pix</a></div>
+ <div class="plan hot"><div class="badge">⭐ MAIS PEDIDO</div><div class="tag">COMPLETO</div><div class="price">R$ 19,90</div>
+  <div class="perpage">125 páginas por R$ 19,90 = menos de R$ 0,16 por página</div>
   <ul><li>✓ Tudo do Essencial</li><li>✓ 78 cartas explicadas, uma por uma (125 págs)</li><li>✓ 12 tiragens prontas: amor, dinheiro e caminho</li><li>✓ Diário de tiragens pra imprimir</li></ul>
-  <a class="cta" href="checkout.html?plan=completo" onclick="track('InitiateCheckout',19.90)">Quero o Completo</a></div>
+  <a class="cta" href="checkout.html?plan=completo" onclick="track('InitiateCheckout',19.90)">Quero o Completo — R$ 19,90 no Pix</a></div>
  <div class="plan"><div class="tag">PREMIUM</div><div class="price">R$ 27,90</div>
+  <div class="perpage">172 páginas por R$ 27,90 = menos de R$ 0,17 por página</div>
   <ul><li>✓ Tudo do Completo</li><li>✓ 10 roteiros guiados de tiragem</li><li>✓ Cartas pra imprimir e recortar</li><li>✓ Roteiro de 21 dias de prática (172 págs)</li></ul>
-  <a class="cta" href="checkout.html?plan=premium" onclick="track('InitiateCheckout',27.90)">Quero o Premium</a></div>
- <p class="hint">Pix direto na página · PDF liberado após a confirmação · garantia de 7 dias</p>
+  <a class="cta" href="checkout.html?plan=premium" onclick="track('InitiateCheckout',27.90)">Quero o Premium — R$ 27,90 no Pix</a></div>
+ <p class="assure">⚡ Pagou no Pix, o PDF abre na hora · 🛡️ Garantia de 7 dias<br>Sem assinatura, sem mensalidade: pagou uma vez, é seu.</p>
  <button class="back" onclick="restart()">↻ Embaralhar de novo</button>
 </section>
 
